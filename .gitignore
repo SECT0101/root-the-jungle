@@ -1,0 +1,8 @@
+# Local test artifacts
+*.log
+.DS_Store
+__pycache__/
+dist/
+
+# Saved by the PC version
+progress.txt

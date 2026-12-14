@@ -1,0 +1,37 @@
+name: release
+
+# Push a tag like v1.0.0 to publish a release with a ready-to-copy zip of the payload.
+on:
+  push:
+    tags: [ 'v*' ]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Tag matches the payload's version
+        run: |
+          version=$(sed -n 's/^# Version: //p' library/user/games/RootTheJungle/payload.sh)
+          [ "v$version" = "$GITHUB_REF_NAME" ] || { echo "payload.sh says $version, the tag is $GITHUB_REF_NAME"; exit 1; }
+      - name: ShellCheck and tests
+        run: |
+          shellcheck -S warning -e SC2034,SC2155,SC2140 library/user/games/RootTheJungle/payload.sh
+          python3 tools/test_game.py
+          bash tools/test_launcher.sh
+      - name: Zip payload
+        run: |
+          set -e
+          mkdir dist
+          (cd library/user/games && zip -qr "$GITHUB_WORKSPACE/dist/RootTheJungle-${GITHUB_REF_NAME}.zip" RootTheJungle -x '*/__pycache__/*')
+      - name: Publish with this version's changelog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          awk -v want="## $version" '/^## /{on = ($0 == want); next} on' CHANGELOG.md > notes.md
+          case "$version" in *test*|*beta*) kind=--prerelease ;; *) kind=--latest ;; esac
+          gh release create "$GITHUB_REF_NAME" dist/*.zip --verify-tag --title "Root the Jungle $version" --notes-file notes.md "$kind"
