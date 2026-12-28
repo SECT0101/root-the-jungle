@@ -4,6 +4,8 @@
 
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy_me_a_coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://www.buymeacoffee.com/sect0101)
 
+<p align="center"><img src="docs/hero.gif" width="720" alt="Root the Jungle in motion: the title, a vine over a tar pit, logs on the river, the big gator, the stone guardian, and the run from the volcano"></p>
+
 Play **Tac-Pine**, find five treasures in each level and reach the temple gate before four minutes are up. Swing over tar pits, ride logs across the river, free **NUTZ** and get out before the volcano erupts. An original game with its own levels, art and sounds. It never touches a radio.
 
 > **Version 1.0.0.** Three levels, two boss fights and an ending. All three levels were played on a real Pager before release.
@@ -15,6 +17,15 @@ Play **Tac-Pine**, find five treasures in each level and reach the temple gate b
 | Payload | Category | Description |
 |---|---|---|
 | [RootTheJungle](library/user/games/RootTheJungle) | user / games | Side-view running and jumping game: vines, gators, tunnels, lava, a stone guardian and 15 treasures |
+
+## In action
+
+| | |
+|:---:|:---:|
+| ![Tac-Pine jumps onto a vine, swings over the tar pit and picks up the ruby](docs/vine.gif)<br>Swing over the tar pit | ![Tac-Pine crosses the river on two floating logs while a piranha jumps](docs/river.gif)<br>Ride the logs, mind the piranha |
+| ![The big gator charges, Tac-Pine jumps over it and lands on it while it is dizzy](docs/big-gator.gif)<br>Jump the big gator | ![The stone guardian is lured onto a cracked slab, smashes it and falls through](docs/guardian.gif)<br>Lure the stone guardian onto a cracked slab |
+
+Recorded on a PC straight from the game, at the game's own speed and ten pictures a second. The test player from `tools` has the buttons.
 
 ## Screenshots
 
